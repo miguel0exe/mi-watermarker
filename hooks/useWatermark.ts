@@ -1,5 +1,5 @@
-import { useRef, useState, useEffect, useCallback } from 'react';
 import * as fabric from 'fabric';
+import { useEffect, useRef, useState } from 'react';
 
 export const useWatermark = () => {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -11,7 +11,6 @@ export const useWatermark = () => {
         // Si ya existe una instancia o no hay contenedor, no hacemos nada
         if (!containerRef.current || fabricRef.current) return;
 
-        // Limpieza manual preventiva
         containerRef.current.innerHTML = '';
 
         const canvasElement = document.createElement('canvas');
@@ -25,7 +24,6 @@ export const useWatermark = () => {
 
         fabricRef.current = canvas;
 
-        // Cargar logo persistente una sola vez al montar
         const savedLogo = localStorage.getItem('saved-watermark-logo');
         if (savedLogo) {
             const img = new Image();
@@ -43,14 +41,11 @@ export const useWatermark = () => {
             };
         }
 
-        // 2. Limpieza CRUCIAL para evitar el error de removeChild
         return () => {
             if (fabricRef.current) {
-                // dispose() de Fabric ya se encarga de limpiar el DOM que él creó
                 fabricRef.current.dispose();
                 fabricRef.current = null;
             }
-            // Aseguramos que el contenedor quede vacío para React
             if (containerRef.current) {
                 containerRef.current.innerHTML = '';
             }

@@ -10,7 +10,6 @@ export default function Home() {
   return (
     <div className="w-full flex flex-col items-center">
 
-      {/* Sección Principal Limpia */}
       <section id="editor" className="w-full max-w-6xl mx-auto px-6 pt-16 pb-12 text-center">
         <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-studio-text mb-4">
           Protege tus imágenes <br className="hidden md:block" />
@@ -20,13 +19,11 @@ export default function Home() {
           Herramienta profesional, rápida y 100% privada.
         </p>
 
-        {/* Editor sin sombras exageradas ni luces raras */}
         <div className="bg-studio-surface p-4 md:p-6 rounded-2xl shadow-lg border border-studio-border w-full max-w-4xl mx-auto">
           <EditorCanvas />
         </div>
       </section>
 
-      {/* Sección Ventajas Monocromática (Elegante) */}
       <section id="ventajas" className="w-full bg-studio-surface border-y border-studio-border py-16 mt-8">
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-12">
@@ -57,10 +54,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ☕ SECCIÓN DE APOYO (Donativos) */}
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="bg-brand-50 border border-brand-100 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
-          {/* Decoración sutil */}
           <div className="absolute -top-10 -right-10 w-32 h-32 bg-brand-500/5 rounded-full blur-3xl"></div>
 
           <div className="text-center md:text-left relative z-10">
