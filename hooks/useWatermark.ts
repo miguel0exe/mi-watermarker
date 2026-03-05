@@ -46,7 +46,7 @@ export const useWatermark = () => {
                 fabricRef.current.dispose();
                 fabricRef.current = null;
             }
-            if (containerRef.current) {
+            if (containerRef.current && containerRef.current !== null) {
                 containerRef.current.innerHTML = '';
             }
         };
@@ -72,7 +72,7 @@ export const useWatermark = () => {
             fImg.scale(scale);
             fImg.set({ originX: 'left', originY: 'top', left: 0, top: 0 });
             fabricRef.current.backgroundImage = fImg;
-            fabricRef.current.renderAll();
+            fabricRef?.current?.renderAll();
         };
     };
 
@@ -118,7 +118,7 @@ export const useWatermark = () => {
 
     const download = () => {
         if (!fabricRef.current) return;
-        fabricRef.current.discardActiveObject().renderAll();
+        fabricRef?.current?.discardActiveObject()?.renderAll();
         const link = document.createElement('a');
         link.href = fabricRef.current.toDataURL({ format: 'png', quality: 1, multiplier });
         link.download = `watermark-hd.png`;
