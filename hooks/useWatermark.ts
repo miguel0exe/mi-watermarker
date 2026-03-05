@@ -118,7 +118,8 @@ export const useWatermark = () => {
 
     const download = () => {
         if (!fabricRef.current) return;
-        fabricRef?.current?.discardActiveObject()?.renderAll();
+        fabricRef.current.discardActiveObject();
+        fabricRef.current.renderAll();
         const link = document.createElement('a');
         link.href = fabricRef.current.toDataURL({ format: 'png', quality: 1, multiplier });
         link.download = `watermark-hd.png`;
