@@ -1,10 +1,6 @@
 "use client";
 
-import dynamic from 'next/dynamic';
-
-const EditorCanvas = dynamic(() => import('@/components/EditorCanvas'), {
-  ssr: false,
-});
+import { EditorCanvasWrapper } from '@/components/EditorCanvasWrapper';
 
 export default function Home() {
   return (
@@ -20,7 +16,7 @@ export default function Home() {
         </p>
 
         <div className="bg-studio-surface p-4 md:p-6 rounded-2xl shadow-lg border border-studio-border w-full max-w-4xl mx-auto">
-          <EditorCanvas />
+          <EditorCanvasWrapper />
         </div>
       </section>
 
